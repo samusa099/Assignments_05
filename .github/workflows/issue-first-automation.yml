@@ -2,6 +2,11 @@ name: Issue First Automation
 
 on:
   workflow_run:
+    workflows:
+      - "ChatGPT Marketplace Actions"
+      - "PR Governance Actions"
+      - "Repository Maintenance"
+      - "Secret Exposure Scan"
     types: [completed]
   pull_request_target:
     types: [opened, reopened, ready_for_review]
@@ -9,15 +14,18 @@ on:
 permissions:
   actions: read
   contents: read
-  issues: write
-  pull-requests: write
 
 jobs:
   issue-first:
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+      pull-requests: write
     runs-on: ubuntu-latest
     steps:
       - name: Route bot PRs and CI failures to issues
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         with:
           script: |
             const { owner, repo } = context.repo;
